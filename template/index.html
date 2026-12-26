@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grid-cut-intro film</title>
+<style>
+@font-face { font-family: Inter; font-weight: 300; src: url(assets/fonts/Inter-normal-300-latin.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 400; src: url(assets/fonts/Inter-normal-400-latin.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/Inter-normal-500-latin.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/Inter-normal-600-latin.woff2) format('woff2'); }
+@font-face { font-family: Anton; src: url(assets/fonts/Anton-normal-400-latin.woff2) format('woff2'); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f3f2ef; font-family: Inter, sans-serif; color: #fff; }
+#root { position: absolute; inset: 0; }
+.full { position: absolute; inset: 0; }
+#frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: #2a2a2a; }
+#frame img.v { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#raw { transform: scale(1.05); transform-origin: 50% 50%; }
+#swap { position: absolute; inset: 0; overflow: hidden; display: none; }
+#warm { position: absolute; inset: 0; background: rgba(255,168,96,.07); mix-blend-mode: soft-light; pointer-events: none; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 48% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,.42) 100%); }
+#grain { position: absolute; inset: -64px; pointer-events: none; opacity: .075; mix-blend-mode: overlay; background-size: 256px 256px; }
+.cap { position: absolute; white-space: nowrap; font-weight: 400; font-size: 40px; letter-spacing: -.3px; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+.cap span { display: inline-block; margin: 0 .2em; }
+.key { position: absolute; white-space: nowrap; font-weight: 500; font-size: 112px; line-height: 1; letter-spacing: -3.5px; text-shadow: 0 6px 34px rgba(0,0,0,.4); }
+.key span { display: inline-block; margin: 0 .08em; }
+.card { position: absolute; left: 0; top: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 26px 70px rgba(0,0,0,.38), 0 3px 12px rgba(0,0,0,.25); background: #111; transform-origin: 50% 50%; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card .tag { position: absolute; left: 14px; bottom: 12px; font: 500 22px Inter; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+.flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+.bub { position: absolute; left: 0; top: 0; padding: 22px 34px; border-radius: 34px 34px 10px 34px; background: #2b8cff; color: #fff; font-weight: 500; font-size: 38px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,20,60,.35); transform-origin: 100% 100%; }
+.bub .file { display: inline-flex; align-items: center; gap: 18px; }
+.bub .file img { width: 64px; height: 86px; object-fit: cover; border-radius: 8px; }
+.neon { position: absolute; font-family: Anton, sans-serif; color: #fff36b; text-transform: uppercase; line-height: .92; letter-spacing: 1px; white-space: nowrap;
+  text-shadow: 0 0 6px #fff9b0, 0 0 22px #ffe600, 0 0 60px rgba(255,214,0,.85), 0 0 120px rgba(255,190,0,.6); }
+.list { position: absolute; white-space: nowrap; color: #141414; font-weight: 400; font-size: 72px; letter-spacing: -2.2px; }
+.list.k { font-weight: 600; font-size: 112px; letter-spacing: -4px; }
+#grid { position: absolute; inset: 0; pointer-events: none; }
+#grid .ln { position: absolute; background: rgba(255,255,255,.28); }
+#grid .cell { position: absolute; background: #fff; }
+.bar { position: absolute; left: 0; width: 1920px; height: 0; background: #000; }
+#fx, #caps { position: absolute; inset: 0; }
+canvas { position: absolute; left: 0; top: 0; }
+/* v3 b-roll pieces */
+#wall { position: absolute; inset: -40px; overflow: hidden; display: none; background: #121212; transform-origin: 50% 45%; }
+#wall img { position: absolute; width: 300px; height: 420px; object-fit: cover; border-radius: 10px; filter: blur(5px) brightness(.34) saturate(.7); }
+.win { position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); transform-origin: 50% 50%; }
+.win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.icon { position: absolute; left: 0; top: 0; width: 200px; height: 200px; border-radius: 46px; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35); transform-origin: 50% 50%; }
+.icon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ilab { position: absolute; left: 0; top: 0; width: 300px; text-align: center; font-weight: 400; font-size: 34px; color: #fff; letter-spacing: -.3px; }
+.note { position: absolute; left: 0; top: 0; padding: 18px 28px; border-radius: 14px; background: #fff; color: #151515; font-weight: 500; font-size: 32px; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.note b { color: #9a9a96; font-weight: 500; margin-right: 14px; }
+.rec { position: absolute; inset: 0; pointer-events: none; display: none; }
+.rec i { position: absolute; width: 90px; height: 90px; border: 0 solid rgba(255,255,255,.9); }
+.rec .tc { position: absolute; left: 110px; top: 92px; font: 500 30px Inter; color: #fff; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,.5); font-variant-numeric: tabular-nums; }
+.rec .rc { position: absolute; right: 110px; top: 92px; font: 600 30px Inter; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.rec .rc span { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #ff2a2a; margin-right: 12px; vertical-align: 1px; box-shadow: 0 0 14px #ff2a2a; }
+.pill { position: absolute; left: 0; top: 0; padding: 16px 28px; border-radius: 16px; background: #fff; color: #111; font-weight: 500; font-size: 32px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+#behind .card { transform-origin: 50% 150%; }
+#behind .ph { transform-origin: 50% 50%; }
+#edge { position: absolute; inset: 0; pointer-events: none; display: none; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, transparent 58%, #000 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, transparent 58%, #000 100%); }
+#slice { position: absolute; overflow: hidden; display: none; }
+#slice img { position: absolute; width: 1920px; height: 1080px; }
+#pshadow { position: absolute; left: 0; top: 0; display: none; background: #2a2a2a; box-shadow: 0 50px 120px rgba(0,0,0,.28), 0 8px 24px rgba(0,0,0,.18); }
+.gtag { position: absolute; left: 22px; bottom: 16px; font: 400 34px Inter; color: #fff; letter-spacing: -.4px; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+.word { position: absolute; white-space: nowrap; font-weight: 500; letter-spacing: -4px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="root">
+  <div id="bg" class="full"><div id="wall"></div><div id="pshadow"></div></div>
+  <div id="frame">
+    <img id="raw" class="v" alt="">
+    <div id="behind" class="full"></div>
+    <div id="swap"></div>
+    <img id="cut" class="v" alt="">
+    <div id="slice"><img alt=""></div>
+    <div id="warm"></div>
+    <div id="vig"></div>
+  </div>
+  <div id="fx"></div>
+  <div id="edge"></div>
+  <div id="caps"></div>
+  <div class="bar" id="barT" style="top:0"></div>
+  <div class="bar" id="barB" style="bottom:0"></div>
+  <div id="grain"></div>
+  <div id="grid"></div>
+</div></div>
+<script src="film.js"></script>
+</body>
+</html>
